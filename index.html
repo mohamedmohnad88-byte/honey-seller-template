@@ -1,57 +1,1026 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>صفحة عسل - نموذج</title>
-  <meta name="description" content="عسل طبيعي، اطلب على واتساب">
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اسم العلامة التجارية | Example Brand - عسل طبيعي فاخر</title>
+    
+    <!-- خطوط جوجل العربية والإنجليزية العصرية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- إعدادات Tailwind المخصصة -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#090706',
+                        charcoal: '#120E0C',
+                        gold: {
+                            light: '#FDE08D',
+                            DEFAULT: '#D4AF37',
+                            dark: '#996515',
+                            amber: '#FF9E00'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'liquid-morph': 'liquidMorph 10s ease-in-out infinite alternate',
+                        'liquid-morph-slow': 'liquidMorph 15s ease-in-out infinite alternate-reverse',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-16px) rotate(2deg)' },
+                        },
+                        liquidMorph: {
+                            '0%': { borderRadius: '60% 40% 30% 70% / 60% 30% 70% 40%' },
+                            '50%': { borderRadius: '30% 60% 70% 40% / 50% 60% 30% 60%' },
+                            '100%': { borderRadius: '60% 40% 30% 70% / 60% 30% 70% 40%' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تنسيقات الأساس وتصميم Liquid Glass UI */
+        :root {
+            --mouse-x: 50%;
+            --mouse-y: 50%;
+        }
+
+        body {
+            background-color: #090706;
+            color: #F5F5F4;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* تدرجات ذهبية فاخرة */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #FEF08A 0%, #F59E0B 45%, #B45309 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bg-gold-gradient {
+            background: linear-gradient(135deg, #FBBF24 0%, #D97706 55%, #92400E 100%);
+        }
+
+        /* =========================================================
+           تصميم الزجاج السائل (Liquid Glass / Glassmorphism 2.0)
+           ========================================================= */
+        .liquid-glass {
+            position: relative;
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.08) 0%,
+                rgba(255, 215, 130, 0.04) 50%,
+                rgba(20, 15, 10, 0.45) 100%
+            );
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255, 230, 170, 0.22);
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.75),
+                inset 0 1px 1px 0 rgba(255, 255, 255, 0.28),
+                inset 0 -1px 2px 0 rgba(245, 158, 11, 0.15);
+            overflow: hidden;
+        }
+
+        /* طبقة انكسار الضوء التفاعلية مع حركة الماوس (Specular Refraction) */
+        .liquid-glass::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                600px circle at var(--x, 50%) var(--y, 50%),
+                rgba(253, 224, 141, 0.16),
+                rgba(245, 158, 11, 0.04) 40%,
+                transparent 70%
+            );
+            pointer-events: none;
+            z-index: 1;
+            transition: opacity 0.3s ease;
+        }
+
+        /* حافة لامعة علوية تحاكي انعكاس الضوء على حافة الزجاج السميك */
+        .liquid-glass::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 10%;
+            right: 10%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* أزرار الزجاج السائل التفاعلية */
+        .liquid-btn {
+            position: relative;
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.85) 0%, rgba(217, 119, 6, 0.9) 100%);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(254, 240, 138, 0.6);
+            box-shadow: 
+                0 10px 25px -5px rgba(245, 158, 11, 0.4),
+                inset 0 2px 2px rgba(255, 255, 255, 0.5);
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .liquid-btn:hover {
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 
+                0 15px 35px -5px rgba(245, 158, 11, 0.55),
+                inset 0 2px 4px rgba(255, 255, 255, 0.7);
+        }
+
+        .liquid-btn-ghost {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(253, 224, 141, 0.28);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .liquid-btn-ghost:hover {
+            background: rgba(253, 224, 141, 0.12);
+            border-color: rgba(253, 224, 141, 0.6);
+            transform: translateY(-2px);
+        }
+
+        /* قطرات العسل السائلة العضوية في الخلفية */
+        .liquid-blob {
+            background: radial-gradient(circle at 30% 30%, rgba(253, 224, 71, 0.35), rgba(217, 119, 6, 0.25) 60%, rgba(120, 53, 15, 0.1));
+            filter: blur(45px);
+            pointer-events: none;
+        }
+
+        /* بيئة العرض ثلاثي الأبعاد */
+        .perspective-container {
+            perspective: 1300px;
+        }
+
+        .preserve-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.15s ease-out;
+        }
+
+        .pop-out-3d {
+            transform: translateZ(45px);
+        }
+
+        .pop-out-deep {
+            transform: translateZ(80px);
+        }
+
+        .product-card-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .product-card-3d:hover {
+            border-color: rgba(253, 224, 141, 0.55);
+            box-shadow: 0 30px 60px -15px rgba(245, 158, 11, 0.28);
+        }
+
+        /* حركة ظهور العناصر عند التمرير */
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: all 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* شريط تمرير مخصص */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090706;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #78350F;
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F59E0B;
+        }
+    </style>
 </head>
-<body>
-  <header class="hero">
-    <div class="jar" aria-hidden="true">
-      <svg viewBox="0 0 120 140" width="110" height="128">
-        <rect x="30" y="8" width="60" height="18" rx="5" fill="#8a5a00"/>
-        <path d="M24 30h72v14c10 8 14 22 14 40v30c0 14-10 24-24 24H34c-14 0-24-10-24-24V84c0-18 4-32 14-40z" fill="#f3b61f"/>
-        <rect x="28" y="62" width="64" height="44" rx="8" fill="#fff6dc"/>
-        <text x="60" y="90" font-size="20" text-anchor="middle" fill="#8a5a00">عسل</text>
-      </svg>
+<body class="antialiased selection:bg-amber-400 selection:text-black">
+
+    <!-- كانفاس الجزيئات الذهبية وقطرات العسل المتحركة -->
+    <canvas id="honey-canvas" class="fixed inset-0 pointer-events-none z-0 opacity-70"></canvas>
+
+    <!-- قطرات عسل سائلة عضوية (Liquid Blobs) تضفي عمقاً خلف الزجاج -->
+    <div class="fixed top-[-10%] right-[-5%] w-[450px] h-[450px] liquid-blob animate-liquid-morph z-0"></div>
+    <div class="fixed bottom-[-15%] left-[-8%] w-[520px] h-[520px] liquid-blob animate-liquid-morph-slow z-0"></div>
+
+    <!-- شريط التنقل العائم بتصميم Liquid Glass -->
+    <header id="navbar" class="fixed top-0 w-full z-40 transition-all duration-300 py-4 px-4 sm:px-8 lg:px-16">
+        <div class="max-w-7xl mx-auto flex items-center justify-between liquid-glass rounded-2xl px-5 sm:px-7 py-3.5">
+            <!-- الشعار القابل للتخصيص -->
+            <a href="#" class="flex items-center gap-3 group relative z-10">
+                <div class="w-11 h-11 rounded-2xl bg-gold-gradient flex items-center justify-center shadow-lg shadow-amber-500/30 border border-amber-200/50 group-hover:scale-105 transition-transform">
+                    <svg class="w-6 h-6 text-obsidian" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L4.5 6.33v8.67L12 19.33l7.5-4.33V6.33L12 2zm0 2.31l5.5 3.18v6.35L12 17.02l-5.5-3.18V7.49L12 4.31z"/>
+                        <circle cx="12" cy="10.67" r="2.6"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-lg sm:text-xl font-black tracking-wide text-gold-gradient block leading-none">اسم العلامة التجارية</span>
+                    <span class="text-[11px] text-amber-200/70 font-tajawal tracking-widest uppercase">Example Brand • Royal Honey</span>
+                </div>
+            </a>
+
+            <!-- روابط التنقل -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-bold text-stone-200 relative z-10">
+                <a href="#hero" class="hover:text-amber-300 transition-colors">الرئيسية</a>
+                <a href="#story" class="hover:text-amber-300 transition-colors">قصة النقاء</a>
+                <a href="#products" class="hover:text-amber-300 transition-colors">المجموعة الملكية</a>
+                <a href="#quality" class="hover:text-amber-300 transition-colors">معايير الجودة</a>
+                <a href="#order" class="hover:text-amber-300 transition-colors">تواصل معنا</a>
+            </nav>
+
+            <!-- أزرار الإجراءات وسلة التسوق الزجاجية -->
+            <div class="flex items-center gap-3 relative z-10">
+                <button onclick="toggleCart()" aria-label="سلة التسوق" class="relative p-2.5 rounded-xl liquid-btn-ghost text-amber-200 hover:text-white flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                    </svg>
+                    <span class="hidden sm:inline text-xs font-bold">السلة</span>
+                    <span id="cart-badge" class="w-5 h-5 rounded-full bg-amber-400 text-obsidian text-[11px] font-black flex items-center justify-center shadow">0</span>
+                </button>
+
+                <a href="#products" class="liquid-btn text-obsidian font-extrabold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl">
+                    تسوق الآن
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي (Hero Section) مع مجسم ثلاثي الأبعاد وقطرات عسل سائلة -->
+    <section id="hero" class="relative min-h-screen flex items-center pt-32 pb-20 px-6 lg:px-16 z-10 overflow-hidden">
+        <!-- قطرات عسل سائلة تتدلى بنعومة من الأعلى (Liquid Honey Drip SVG) -->
+        <div class="absolute top-0 left-0 w-full overflow-hidden pointer-events-none opacity-25">
+            <svg viewBox="0 0 1440 180" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+                <path d="M0 0H1440V45C1380 45 1360 115 1320 115C1280 115 1270 55 1210 55C1150 55 1130 145 1080 145C1030 145 1010 50 940 50C870 50 850 95 800 95C750 95 730 40 660 40C590 40 570 130 515 130C460 130 440 45 370 45C300 45 280 105 230 105C180 105 160 40 90 40C40 40 20 75 0 75V0Z" fill="url(#dripGrad)"/>
+                <defs>
+                    <linearGradient id="dripGrad" x1="720" y1="0" x2="720" y2="145" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#F59E0B"/>
+                        <stop offset="100%" stop-color="#78350F" stop-opacity="0"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- النصوص الرئيسية -->
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
+                <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full liquid-glass text-amber-200 text-xs font-bold tracking-wide">
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping"></span>
+                    <span>حصاد موسم 2026 الملكي • نقاء مطلق 100%</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.18] text-white">
+                    فخامة <span class="text-gold-gradient">الذهب السائل</span> <br/>
+                    في كل قطرة عسل طبيعي
+                </h1>
+
+                <p class="text-stone-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed font-tajawal">
+                    اكتشف المذاق الأصيل لعسل السدر الملكي والزهور الجبلية النادرة من <strong class="text-amber-300">اسم العلامة التجارية (Example Brand)</strong>. تجربة حسية متكاملة تجمع بين نقاء الطبيعة البكر وأعلى معايير الفحص المخبري.
+                </p>
+
+                <!-- أزرار CTA بتصميم Liquid Glass -->
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-3">
+                    <a href="#products" class="w-full sm:w-auto px-8 py-4 rounded-2xl liquid-btn text-obsidian font-black text-base flex items-center justify-center gap-2.5">
+                        <span>استكشف المجموعة الفاخرة</span>
+                        <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </a>
+                    <a href="#story" class="w-full sm:w-auto px-8 py-4 rounded-2xl liquid-btn-ghost text-amber-100 font-bold text-base flex items-center justify-center gap-2">
+                        <span>رحلتنا من الخلية إليك</span>
+                    </a>
+                </div>
+
+                <!-- بطاقات إحصائيات صغيرة بتصميم زجاجي سائل -->
+                <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-6 max-w-xl mx-auto lg:mx-0">
+                    <div class="liquid-glass rounded-2xl p-4 text-center">
+                        <p class="text-2xl sm:text-3xl font-black text-gold-gradient">100%</p>
+                        <p class="text-[11px] sm:text-xs text-stone-300 mt-1 font-tajawal">خام غير مبستر</p>
+                    </div>
+                    <div class="liquid-glass rounded-2xl p-4 text-center">
+                        <p class="text-2xl sm:text-3xl font-black text-gold-gradient">ISO</p>
+                        <p class="text-[11px] sm:text-xs text-stone-300 mt-1 font-tajawal">مفحوص مخبرياً</p>
+                    </div>
+                    <div class="liquid-glass rounded-2xl p-4 text-center">
+                        <p class="text-2xl sm:text-3xl font-black text-gold-gradient">4.9★</p>
+                        <p class="text-[11px] sm:text-xs text-stone-300 mt-1 font-tajawal">رضا العملاء</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- مجسم العرض ثلاثي الأبعاد داخل كبسولة زجاجية سائلة (3D Liquid Glass Capsule) -->
+            <div class="lg:col-span-5 flex justify-center items-center perspective-container py-6">
+                <div id="hero-3d-stage" class="relative w-76 h-[420px] sm:w-84 sm:h-[460px] preserve-3d cursor-grab active:cursor-grabbing flex items-center justify-center">
+                    
+                    <!-- حلقة ضوئية دوارة خلف الكبسولة -->
+                    <div class="absolute inset-2 rounded-[42px] border border-amber-400/25 animate-[spin_30s_linear_infinite]"></div>
+
+                    <!-- الكبسولة الزجاجية السائلة الرئيسية -->
+                    <div class="w-72 h-[400px] sm:w-80 sm:h-[440px] rounded-[36px] liquid-glass p-6 flex flex-col items-center justify-between relative">
+                        
+                        <!-- شريط علوي داخل البطاقة -->
+                        <div class="w-full flex justify-between items-center text-xs font-bold relative z-10">
+                            <span class="px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-200">ROYAL RESERVE</span>
+                            <span class="text-amber-300/90">500g</span>
+                        </div>
+
+                        <!-- مجسم عبوة العسل SVG مع قطرات عسل سائلة عائمة في البعد الثالث -->
+                        <div class="pop-out-deep animate-float my-auto drop-shadow-[0_28px_30px_rgba(245,158,11,0.5)] relative z-10">
+                            <svg class="w-48 h-60 sm:w-52 sm:h-64" viewBox="0 0 220 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="honeyLiquid" x1="40" y1="65" x2="180" y2="250" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#FEF08A"/>
+                                        <stop offset="30%" stop-color="#F59E0B"/>
+                                        <stop offset="70%" stop-color="#B45309"/>
+                                        <stop offset="100%" stop-color="#78350F"/>
+                                    </linearGradient>
+                                    <linearGradient id="goldCap" x1="55" y1="15" x2="165" y2="55" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#1C1917"/>
+                                        <stop offset="50%" stop-color="#FDE08D"/>
+                                        <stop offset="100%" stop-color="#292524"/>
+                                    </linearGradient>
+                                    <linearGradient id="glassReflection" x1="45" y1="65" x2="105" y2="240" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="white" stop-opacity="0.65"/>
+                                        <stop offset="100%" stop-color="white" stop-opacity="0"/>
+                                    </linearGradient>
+                                </defs>
+                                
+                                <!-- غطاء معدني ذهبي -->
+                                <rect x="60" y="16" width="100" height="30" rx="10" fill="url(#goldCap)" stroke="#FEF08A" stroke-width="1.5"/>
+                                <rect x="68" y="46" width="84" height="10" rx="3" fill="#92400E"/>
+                                
+                                <!-- جسم العبوة الزجاجي -->
+                                <path d="M52 64C52 57 60 55 68 55H152C160 55 168 57 168 64L182 100V226C182 242 169 252 152 252H68C51 252 38 242 38 226V100L52 64Z" fill="url(#honeyLiquid)" stroke="#FDE08D" stroke-width="2"/>
+                                
+                                <!-- تموجات العسل السائل -->
+                                <path d="M40 112Q78 130 110 112T180 112V226C180 239 169 248 152 248H68C51 248 40 239 40 226V112Z" fill="#D97706" fill-opacity="0.42"/>
+                                
+                                <!-- ملصق العلامة التجارية -->
+                                <rect x="54" y="122" width="112" height="78" rx="12" fill="#0C0A09" fill-opacity="0.92" stroke="#FDE08D" stroke-width="1.8"/>
+                                <text x="110" y="150" text-anchor="middle" fill="#FEF08A" font-family="Cairo" font-weight="900" font-size="13">اسم العلامة</text>
+                                <text x="110" y="169" text-anchor="middle" fill="#F59E0B" font-family="Tajawal" font-weight="700" font-size="10.5">عسل السدر الملكي</text>
+                                <line x1="74" y1="179" x2="146" y2="179" stroke="#D4AF37" stroke-width="1" stroke-opacity="0.6"/>
+                                <text x="110" y="191" text-anchor="middle" fill="#D6D3D1" font-family="sans-serif" font-size="7.5" letter-spacing="2">EXAMPLE BRAND</text>
+
+                                <!-- انعكاس زجاجي لامع -->
+                                <path d="M58 68L46 102V220C46 230 53 238 62 240V102L70 68H58Z" fill="url(#glassReflection)"/>
+
+                                <!-- قطرة عسل سائلة عائمة بجانب العبوة -->
+                                <path d="M196 145C196 145 208 162 208 170C208 176.6 202.6 182 196 182C189.4 182 184 176.6 184 170C184 162 196 145 196 145Z" fill="#FBBF24" stroke="#FEF08A" stroke-width="1.2"/>
+                            </svg>
+                        </div>
+
+                        <!-- تلميح تفاعلي سفلي -->
+                        <div class="pop-out-3d w-full rounded-2xl bg-black/50 border border-amber-300/25 backdrop-blur-md p-3 text-center relative z-10">
+                            <p class="text-xs text-amber-200 font-bold">حرّك المؤشر لاستعراض انعكاس الزجاج 3D</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- قسم قصة العلامة ومؤشرات الجودة التفاعلية -->
+    <section id="story" class="relative py-24 px-6 lg:px-16 z-10 border-t border-amber-500/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- بطاقة Liquid Glass تفاعلية لمراحل الإنتاج -->
+                <div class="lg:col-span-6 reveal">
+                    <div class="liquid-glass rounded-3xl p-8 sm:p-10 space-y-6">
+                        <div class="flex items-center justify-between relative z-10">
+                            <div>
+                                <span class="text-xs font-bold text-amber-300 uppercase tracking-wider">مؤشر الجودة والنقاء</span>
+                                <h3 class="text-2xl font-black text-white mt-1">رحلة القطرة الواحدة</h3>
+                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-amber-400/15 border border-amber-300/30 flex items-center justify-center text-amber-300">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                            </div>
+                        </div>
+
+                        <!-- أزرار تبويب تفاعلية لمراحل الجودة -->
+                        <div class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-black/50 border border-amber-500/20 relative z-10" id="quality-tabs">
+                            <button onclick="switchStoryTab(0)" class="story-tab active py-2.5 px-3 rounded-xl text-xs font-extrabold bg-gold-gradient text-obsidian transition-all">1. المراعي البكر</button>
+                            <button onclick="switchStoryTab(1)" class="story-tab py-2.5 px-3 rounded-xl text-xs font-bold text-stone-300 hover:text-white transition-all">2. الفرز البارد</button>
+                            <button onclick="switchStoryTab(2)" class="story-tab py-2.5 px-3 rounded-xl text-xs font-bold text-stone-300 hover:text-white transition-all">3. الفحص المخبري</button>
+                        </div>
+
+                        <!-- محتوى التبويب التفاعلي -->
+                        <div id="story-tab-content" class="p-5 rounded-2xl bg-black/40 border border-white/10 min-h-[150px] flex flex-col justify-center relative z-10">
+                            <h4 id="tab-title" class="text-lg font-bold text-amber-300 mb-2">مناحل جبلية معزولة على ارتفاع 2,400م</h4>
+                            <p id="tab-desc" class="text-sm text-stone-300 leading-relaxed font-tajawal">
+                                نضع خلايانا في قلب المحميات الطبيعية والوديان البكر بعيداً عن التلوث، حيث يتغذى النحل حصرياً على رحيق أزهار السدر والطلح البري دون أي تغذية صناعية.
+                            </p>
+                        </div>
+
+                        <!-- شريط مؤشرات النقاء -->
+                        <div class="space-y-3 pt-2 relative z-10">
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1">
+                                    <span class="text-stone-300">نقاء الإنزيمات الحية (Diastase)</span>
+                                    <span class="text-amber-300">99.4%</span>
+                                </div>
+                                <div class="w-full h-2 rounded-full bg-stone-800 overflow-hidden">
+                                    <div class="h-full bg-gold-gradient rounded-full" style="width: 99.4%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1">
+                                    <span class="text-stone-300">نسبة السكروز الطبيعي (أقل من الحد العالمي)</span>
+                                    <span class="text-emerald-400">ممتاز (1.2%)</span>
+                                </div>
+                                <div class="w-full h-2 rounded-full bg-stone-800 overflow-hidden">
+                                    <div class="h-full bg-emerald-400 rounded-full" style="width: 95%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- النص التعريفي للقصة -->
+                <div class="lg:col-span-6 reveal space-y-6">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold">
+                        إرث النحالة الفاخرة
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">
+                        لماذا تمنحك <span class="text-gold-gradient">اسم العلامة التجارية</span> تجربة لا تُضاهى؟
+                    </h2>
+                    <p class="text-stone-300 text-base sm:text-lg leading-relaxed font-tajawal">
+                        في <strong class="text-amber-200">Example Brand</strong>، نؤمن بأن العسل الفاخر يستحق أن يُعامل كتحفة فنية. لذلك ندمج بين أصالة الحصاد اليدوي والتقنيات الحديثة لحفظ القوام والرائحة العطرية.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="liquid-glass p-4 rounded-2xl flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center font-black shrink-0">✓</span>
+                            <div class="relative z-10">
+                                <h5 class="font-bold text-white text-sm">عبوات زجاجية داكنة</h5>
+                                <p class="text-xs text-stone-400 mt-1 font-tajawal">تحمي العسل من الأشعة الضارة وتحفظ قوامه.</p>
+                            </div>
+                        </div>
+                        <div class="liquid-glass p-4 rounded-2xl flex items-start gap-3">
+                            <span class="w-8 h-8 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center font-black shrink-0">✓</span>
+                            <div class="relative z-10">
+                                <h5 class="font-bold text-white text-sm">شهادة تحليل مرفقة</h5>
+                                <p class="text-xs text-stone-400 mt-1 font-tajawal">كل عبوة تحمل رقم تشغيلة وتقرير مختبر معتمد.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المنتجات ثلاثية الأبعاد بتصميم Liquid Glass -->
+    <section id="products" class="relative py-24 px-6 lg:px-16 z-10">
+        <div class="max-w-7xl mx-auto">
+            <!-- عنوان القسم -->
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-amber-300 font-bold text-xs tracking-widest uppercase">المتجر الملكي</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white mt-2">
+                    اختر <span class="text-gold-gradient">إصدارك المفضل</span>
+                </h2>
+                <p class="text-stone-400 text-sm sm:text-base mt-3 font-tajawal">
+                    أضف المنتجات إلى سلتك الزجاجية وجرّب تجربة التسوق الفاخرة المتكاملة.
+                </p>
+            </div>
+
+            <!-- شبكة المنتجات -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 perspective-container">
+                
+                <!-- منتج 1 -->
+                <div class="product-card-3d liquid-glass rounded-3xl p-7 flex flex-col justify-between reveal group">
+                    <div class="relative z-10">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/30 text-amber-200 text-xs font-bold">الأكثر مبيعاً</span>
+                            <span class="text-stone-300 text-xs font-bold">500 جرام</span>
+                        </div>
+                        
+                        <div class="w-24 h-24 mx-auto my-4 rounded-3xl bg-gradient-to-br from-amber-300/25 to-amber-900/20 border border-amber-300/40 flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform duration-300">
+                            <svg class="w-12 h-12 text-amber-300" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2L4 7v10l8 5 8-5V7l-8-5zm0 2.5L17.5 8 12 11.5 6.5 8 12 4.5zM6 9.8l5 3.1v6.2l-5-3.1V9.8zm12 6.2l-5 3.1v-6.2l5-3.1v6.2z"/>
+                            </svg>
+                        </div>
+
+                        <h3 class="text-2xl font-black text-white text-center mt-4">عسل السدر الملكي</h3>
+                        <p class="text-stone-300 text-sm text-center mt-3 leading-relaxed font-tajawal">
+                            قطفة نادرة من أشجار السدر المعمرة. قوام كثيف، لون كهرماني عميق، ونكهة غنية تعزز المناعة والحيوية.
+                        </p>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-white/10 relative z-10">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs text-stone-400">السعر للعبوة</span>
+                            <span class="text-2xl font-black text-gold-gradient">320 ر.س</span>
+                        </div>
+                        <button onclick="addToCart('عسل السدر الملكي (500g)', 320)" class="w-full py-3.5 rounded-2xl liquid-btn text-obsidian font-black text-sm flex items-center justify-center gap-2">
+                            <span>أضف إلى السلة</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- منتج 2 -->
+                <div class="product-card-3d liquid-glass rounded-3xl p-7 flex flex-col justify-between reveal group border-amber-300/45 relative">
+                    <div class="relative z-10">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="px-3 py-1 rounded-full bg-gold-gradient text-obsidian text-xs font-black">إصدار محدود</span>
+                            <span class="text-stone-300 text-xs font-bold">500 جرام</span>
+                        </div>
+                        
+                        <div class="w-24 h-24 mx-auto my-4 rounded-3xl bg-gradient-to-br from-yellow-200/30 to-amber-800/30 border border-amber-200/50 flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform duration-300">
+                            <svg class="w-12 h-12 text-amber-200" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                            </svg>
+                        </div>
+
+                        <h3 class="text-2xl font-black text-white text-center mt-4">عسل الجبال الأسود</h3>
+                        <p class="text-stone-300 text-sm text-center mt-3 leading-relaxed font-tajawal">
+                            مستخلص من أزهار الطلح والضهيان في أعالي الجبال. غني بمضادات الأكسدة والمعادن الطبيعية النادرة.
+                        </p>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-white/10 relative z-10">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs text-stone-400">السعر للعبوة</span>
+                            <span class="text-2xl font-black text-gold-gradient">280 ر.س</span>
+                        </div>
+                        <button onclick="addToCart('عسل الجبال الأسود (500g)', 280)" class="w-full py-3.5 rounded-2xl liquid-btn text-obsidian font-black text-sm flex items-center justify-center gap-2">
+                            <span>أضف إلى السلة</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- منتج 3 -->
+                <div class="product-card-3d liquid-glass rounded-3xl p-7 flex flex-col justify-between reveal group">
+                    <div class="relative z-10">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/30 text-amber-200 text-xs font-bold">اختيار العائلة</span>
+                            <span class="text-stone-300 text-xs font-bold">500 جرام</span>
+                        </div>
+                        
+                        <div class="w-24 h-24 mx-auto my-4 rounded-3xl bg-gradient-to-br from-amber-300/25 to-stone-900/40 border border-amber-300/40 flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform duration-300">
+                            <svg class="w-12 h-12 text-amber-300" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 22a9.97 9.97 0 0 0 7.07-2.93A9.97 9.97 0 0 0 22 12h-2a7.95 7.95 0 0 1-2.34 5.66A7.95 7.95 0 0 1 12 20v2zm0-18a8 8 0 0 0-8 8h2a6 6 0 0 1 6-6V4zm0 4a4 4 0 0 0-4 4h2a2 2 0 0 1 2-2V8z"/>
+                            </svg>
+                        </div>
+
+                        <h3 class="text-2xl font-black text-white text-center mt-4">عسل رحيق الزهور</h3>
+                        <p class="text-stone-300 text-sm text-center mt-3 leading-relaxed font-tajawal">
+                            مزيج ذهبي ناعم من رحيق الزهور الربيعية البرية. يتميز بمذاق متوازن ورائحة زهرية منعشة تناسب الجميع.
+                        </p>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-white/10 relative z-10">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs text-stone-400">السعر للعبوة</span>
+                            <span class="text-2xl font-black text-gold-gradient">195 ر.س</span>
+                        </div>
+                        <button onclick="addToCart('عسل رحيق الزهور (500g)', 195)" class="w-full py-3.5 rounded-2xl liquid-btn text-obsidian font-black text-sm flex items-center justify-center gap-2">
+                            <span>أضف إلى السلة</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم معايير الجودة والضمان (Quality Pillars) -->
+    <section id="quality" class="relative py-20 px-6 lg:px-16 z-10">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="liquid-glass p-6 rounded-3xl reveal text-center">
+                <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-400/20 text-amber-300 flex items-center justify-center mb-4 relative z-10">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                </div>
+                <h4 class="font-bold text-white text-base relative z-10">ضمان النقاء الذهبي</h4>
+                <p class="text-xs text-stone-300 mt-2 font-tajawal relative z-10">استرجاع كامل المبلغ فوراً في حال ثبت أي خلل في النقاء.</p>
+            </div>
+
+            <div class="liquid-glass p-6 rounded-3xl reveal text-center">
+                <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-400/20 text-amber-300 flex items-center justify-center mb-4 relative z-10">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                </div>
+                <h4 class="font-bold text-white text-base relative z-10">تغليف إهداء ملكي</h4>
+                <p class="text-xs text-stone-300 mt-2 font-tajawal relative z-10">صندوق مخملي فاخر مع ملعقة عسل خشبية محفورة.</p>
+            </div>
+
+            <div class="liquid-glass p-6 rounded-3xl reveal text-center">
+                <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-400/20 text-amber-300 flex items-center justify-center mb-4 relative z-10">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </div>
+                <h4 class="font-bold text-white text-base relative z-10">شحن مبرد وسريع</h4>
+                <p class="text-xs text-stone-300 mt-2 font-tajawal relative z-10">توصيل آمن ومكيف يحافظ على القيمة الغذائية للعسل.</p>
+            </div>
+
+            <div class="liquid-glass p-6 rounded-3xl reveal text-center">
+                <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-400/20 text-amber-300 flex items-center justify-center mb-4 relative z-10">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <h4 class="font-bold text-white text-base relative z-10">حصاد موسمي طازج</h4>
+                <p class="text-xs text-stone-300 mt-2 font-tajawal relative z-10">نقدم حصاد الموسم الحالي فقط دون تخزين لسنوات.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم نموذج الطلب الذكي (Smart Order & Contact Form) -->
+    <section id="order" class="relative py-24 px-6 lg:px-16 z-10">
+        <div class="max-w-4xl mx-auto">
+            <div class="liquid-glass rounded-[32px] p-8 sm:p-12 reveal">
+                <div class="text-center mb-10 relative z-10">
+                    <span class="text-amber-300 font-bold text-xs tracking-wider uppercase">إتمام الطلب السريع</span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">
+                        أكمل بيانات <span class="text-gold-gradient">طلبك الآن</span>
+                    </h2>
+                    <p class="text-stone-300 text-sm mt-2 font-tajawal">
+                        سيتم ربط محتويات سلتك تلقائياً مع هذا النموذج لتأكيد الطلب مع فريق <strong class="text-amber-300">اسم العلامة التجارية</strong>.
+                    </p>
+                </div>
+
+                <form id="order-form" class="space-y-6 relative z-10">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold text-amber-200 mb-2">الاسم الكامل *</label>
+                            <input type="text" id="customer-name" required placeholder="أدخل اسمك الكريم" class="w-full px-4 py-3.5 rounded-2xl bg-black/50 border border-white/15 focus:border-amber-400 focus:outline-none text-white text-sm backdrop-blur-md transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-amber-200 mb-2">رقم الجوال (واتساب) *</label>
+                            <input type="tel" id="customer-phone" required placeholder="05XXXXXXXX" class="w-full px-4 py-3.5 rounded-2xl bg-black/50 border border-white/15 focus:border-amber-400 focus:outline-none text-white text-sm backdrop-blur-md transition-colors text-left" dir="ltr">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold text-amber-200 mb-2">المنتجات المختارة *</label>
+                            <input type="text" id="selected-summary" readonly value="عسل السدر الملكي (500g) × 1" class="w-full px-4 py-3.5 rounded-2xl bg-amber-500/10 border border-amber-400/30 text-amber-200 font-bold text-sm focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-amber-200 mb-2">المدينة / العنوان *</label>
+                            <input type="text" id="customer-city" required placeholder="مثال: الرياض - حي النخيل" class="w-full px-4 py-3.5 rounded-2xl bg-black/50 border border-white/15 focus:border-amber-400 focus:outline-none text-white text-sm backdrop-blur-md transition-colors">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-amber-200 mb-2">ملاحظات إضافية أو بطاقة إهداء (اختياري)</label>
+                        <textarea id="customer-notes" rows="3" placeholder="اكتب نص بطاقة الإهداء أو أي ملاحظات للتوصيل..." class="w-full px-4 py-3.5 rounded-2xl bg-black/50 border border-white/15 focus:border-amber-400 focus:outline-none text-white text-sm backdrop-blur-md transition-colors"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 rounded-2xl liquid-btn text-obsidian font-black text-base">
+                        تأكيد الطلب الآن
+                    </button>
+                </form>
+
+                <!-- رسالة تأكيد مخصصة بتصميم زجاجي -->
+                <div id="order-feedback" class="hidden mt-6 p-5 rounded-2xl bg-emerald-950/70 border border-emerald-400/40 backdrop-blur-md text-emerald-200 text-center space-y-2 relative z-10">
+                    <p class="font-bold text-lg text-emerald-300">✓ تم تسجيل طلبك بنجاح!</p>
+                    <p id="feedback-details" class="text-sm font-tajawal"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل (Footer) -->
+    <footer class="relative z-10 border-t border-white/10 bg-black/60 backdrop-blur-xl py-10 px-6 lg:px-16">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right">
+            <div>
+                <span class="text-lg font-black text-gold-gradient">اسم العلامة التجارية • Example Brand</span>
+                <p class="text-xs text-stone-400 mt-1">نموذج واجهة مستخدم متكامل بتصميم Liquid Glass UI • جميع الحقوق محفوظة 2026.</p>
+            </div>
+            <div class="flex items-center gap-6 text-xs font-bold text-stone-300">
+                <a href="#hero" class="hover:text-amber-300 transition-colors">الرئيسية</a>
+                <a href="#story" class="hover:text-amber-300 transition-colors">قصتنا</a>
+                <a href="#products" class="hover:text-amber-300 transition-colors">المنتجات</a>
+                <a href="#order" class="hover:text-amber-300 transition-colors">الطلب</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         سلة التسوق الجانبية التفاعلية (Liquid Glass Slide-over Cart)
+         ========================================================= -->
+    <div id="cart-backdrop" onclick="toggleCart()" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 left-0 h-full w-full max-w-md liquid-glass z-50 transform -translate-x-full transition-transform duration-300 flex flex-col justify-between p-6 border-r border-amber-300/30">
+        
+        <!-- رأس السلة -->
+        <div class="flex items-center justify-between pb-4 border-b border-white/15 relative z-10">
+            <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                <h3 class="text-xl font-black text-white">سلة المشتريات</h3>
+            </div>
+            <button onclick="toggleCart()" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 text-stone-300 hover:text-white transition-colors">
+                ✕
+            </button>
+        </div>
+
+        <!-- قائمة المنتجات داخل السلة -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto py-6 space-y-4 relative z-10">
+            <!-- يتم حقن العناصر هنا عبر JavaScript -->
+        </div>
+
+        <!-- ملخص السلة وزر الانتقال لإتمام الطلب -->
+        <div class="pt-4 border-t border-white/15 space-y-4 relative z-10">
+            <div class="flex items-center justify-between text-base font-bold">
+                <span class="text-stone-300">الإجمالي الكلي:</span>
+                <span id="cart-total" class="text-2xl font-black text-gold-gradient">0 ر.س</span>
+            </div>
+            <button onclick="proceedToCheckout()" class="w-full py-3.5 rounded-2xl liquid-btn text-obsidian font-black text-sm">
+                متابعة لإتمام الطلب
+            </button>
+        </div>
+    </aside>
+
+    <!-- إشعار منبثق (Toast Notification) عند إضافة منتج للسلة -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 liquid-glass px-5 py-3.5 rounded-2xl border border-amber-300/40 text-amber-200 text-sm font-bold shadow-2xl transform translate-y-24 opacity-0 transition-all duration-300 flex items-center gap-3">
+        <span class="w-6 h-6 rounded-full bg-amber-400 text-obsidian flex items-center justify-center font-black text-xs">✓</span>
+        <span id="toast-message">تمت إضافة المنتج إلى السلة</span>
     </div>
-    <h1 id="brandName"></h1>
-    <p id="tagline"></p>
-    <a class="btn" id="heroBtn" target="_blank" rel="noopener">اطلب على واتساب</a>
-  </header>
 
-  <main>
-    <section>
-      <h2>الأصناف والأسعار</h2>
-      <div class="grid" id="products"></div>
-      <p class="muted" id="delivery"></p>
-    </section>
+    <!-- الأكواد البرمجية للتفاعلات وتصميم Liquid Glass -->
+    <script>
+        // حالة سلة التسوق (Cart State)
+        let cart = [
+            { name: 'عسل السدر الملكي (500g)', price: 320, qty: 1 }
+        ];
 
-    <section class="alt">
-      <h2>ليه تثق فينا</h2>
-      <div class="grid trust" id="trust"></div>
-    </section>
+        // بيانات تبويبات قصة النقاء
+        const storyTabsData = [
+            {
+                title: 'مناحل جبلية معزولة على ارتفاع 2,400م',
+                desc: 'نضع خلايانا في قلب المحميات الطبيعية والوديان البكر بعيداً عن التلوث، حيث يتغذى النحل حصرياً على رحيق أزهار السدر والطلح البري دون أي تغذية صناعية.'
+            },
+            {
+                title: 'استخلاص وفرز على البارد لحماية الإنزيمات',
+                desc: 'نرفض تماماً تعريض العسل للحرارة العالية أو البسترة الصناعية، مما يحافظ على كامل الإنزيمات النشطة ومضادات الأكسدة والرائحة العطرية الطبيعية للزهور.'
+            },
+            {
+                title: 'اختبارات مخبرية دقيقة لكل تشغيلة إنتاج',
+                desc: 'تخضع كل دفعة لفحوصات الجودة العالمية (ISO & SASO) للتأكد من نقاء العسل وخلوه التام من السكروز المضاف أو أي شوائب قبل التعبئة.'
+            }
+        ];
 
-    <section>
-      <h2>آراء الزباين</h2>
-      <div id="reviews"></div>
-    </section>
+        // تبديل تبويبات قصة الجودة
+        function switchStoryTab(index) {
+            const tabs = document.querySelectorAll('.story-tab');
+            tabs.forEach((tab, i) => {
+                if (i === index) {
+                    tab.className = 'story-tab active py-2.5 px-3 rounded-xl text-xs font-extrabold bg-gold-gradient text-obsidian transition-all';
+                } else {
+                    tab.className = 'story-tab py-2.5 px-3 rounded-xl text-xs font-bold text-stone-300 hover:text-white transition-all';
+                }
+            });
 
-    <section class="alt">
-      <h2>أسئلة شائعة</h2>
-      <div id="faq"></div>
-    </section>
-  </main>
+            document.getElementById('tab-title').textContent = storyTabsData[index].title;
+            document.getElementById('tab-desc').textContent = storyTabsData[index].desc;
+        }
 
-  <footer>
-    <p id="footerText"></p>
-  </footer>
+        // فتح وإغلاق السلة الجانبية
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const backdrop = document.getElementById('cart-backdrop');
+            const isClosed = drawer.classList.contains('-translate-x-full');
 
-  <a class="float" id="floatBtn" target="_blank" rel="noopener" aria-label="واتساب">واتساب 💬</a>
+            if (isClosed) {
+                drawer.classList.remove('-translate-x-full');
+                backdrop.classList.remove('hidden');
+            } else {
+                drawer.classList.add('-translate-x-full');
+                backdrop.classList.add('hidden');
+            }
+        }
 
-  <script src="config.js"></script>
-  <script src="app.js"></script>
+        // إضافة منتج إلى السلة
+        function addToCart(name, price) {
+            const existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ name, price, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`تمت إضافة "${name}" إلى السلة`);
+        }
+
+        // تغيير الكمية أو حذف عنصر
+        function changeQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        // تحديث واجهة السلة ونموذج الطلب
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const badge = document.getElementById('cart-badge');
+            const totalEl = document.getElementById('cart-total');
+            const summaryInput = document.getElementById('selected-summary');
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            badge.textContent = totalQty;
+            totalEl.textContent = `${totalPrice} ر.س`;
+
+            if (cart.length === 0) {
+                container.innerHTML = `<p class="text-center text-stone-400 text-sm py-12 font-tajawal">سلة المشتريات فارغة حالياً.</p>`;
+                if (summaryInput) summaryInput.value = 'لم يتم اختيار منتجات بعد';
+                return;
+            }
+
+            container.innerHTML = cart.map((item, idx) => `
+                <div class="p-4 rounded-2xl bg-black/45 border border-white/10 flex items-center justify-between gap-3">
+                    <div>
+                        <h4 class="text-sm font-bold text-white">${item.name}</h4>
+                        <span class="text-xs text-amber-300 font-bold">${item.price} ر.س</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white/5 rounded-xl p-1 border border-white/10">
+                        <button onclick="changeQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-obsidian font-bold text-xs transition-colors">-</button>
+                        <span class="text-xs font-black w-5 text-center">${item.qty}</span>
+                        <button onclick="changeQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-amber-400 hover:text-obsidian font-bold text-xs transition-colors">+</button>
+                    </div>
+                </div>
+            `).join('');
+
+            if (summaryInput) {
+                summaryInput.value = cart.map(i => `${i.name} × ${i.qty}`).join(' | ') + ` (الإجمالي: ${totalPrice} ر.س)`;
+            }
+        }
+
+        // الانتقال من السلة إلى نموذج إتمام الطلب
+        function proceedToCheckout() {
+            toggleCart();
+            document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // إظهار إشعار زجاجي أنيق
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCartUI();
+
+            // 1. تأثير انعكاس الضوء الديناميكي على كافة عناصر Liquid Glass عند تحريك الماوس
+            const glassElements = document.querySelectorAll('.liquid-glass');
+            glassElements.forEach(el => {
+                el.addEventListener('mousemove', (e) => {
+                    const rect = el.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    el.style.setProperty('--x', `${x}px`);
+                    el.style.setProperty('--y', `${y}px`);
+                });
+            });
+
+            // 2. نظام جزيئات الذهب في الخلفية (Canvas)
+            const canvas = document.getElementById('honey-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            class GoldenDrop {
+                constructor() {
+                    this.reset();
+                }
+                reset() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 2.6 + 0.8;
+                    this.speedY = -(Math.random() * 0.4 + 0.12);
+                    this.speedX = (Math.random() - 0.5) * 0.25;
+                    this.opacity = Math.random() * 0.55 + 0.2;
+                }
+                update() {
+                    this.y += this.speedY;
+                    this.x += this.speedX;
+                    if (this.y < -10) {
+                        this.y = canvas.height + 10;
+                        this.x = Math.random() * canvas.width;
+                    }
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(253, 224, 141, ${this.opacity})`;
+                    ctx.shadowBlur = 12;
+                    ctx.shadowColor = '#F59E0B';
+                    ctx.fill();
+                }
+            }
+
+            for (let i = 0; i < 50; i++) {
+                particles.push(new GoldenDrop());
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+
+            // 3. التفاعل ثلاثي الأبعاد لمجسم العسل في الواجهة الرئيسية
+            const heroStage = document.getElementById('hero-3d-stage');
+            const heroSection = document.getElementById('hero');
+            if (heroStage && heroSection) {
+                heroSection.addEventListener('mousemove', (e) => {
+                    const rect = heroStage.getBoundingClientRect();
+                    const centerX = rect.left + rect.width / 2;
+                    const centerY = rect.top + rect.height / 2;
+                    const rotateY = Math.max(-20, Math.min(20, (e.clientX - centerX) / 20));
+                    const rotateX = Math.max(-20, Math.min(20, -(e.clientY - centerY) / 20));
+                    heroStage.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                });
+                heroSection.addEventListener('mouseleave', () => {
+                    heroStage.style.transform = 'rotateX(0deg) rotateY(0deg)';
+                });
+            }
+
+            // 4. إمالة ثلاثية الأبعاد لبطاقات المنتجات
+            document.querySelectorAll('.product-card-3d').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const rotateX = (((e.clientY - rect.top) - rect.height / 2) / (rect.height / 2)) * -7;
+                    const rotateY = (((e.clientX - rect.left) - rect.width / 2) / (rect.width / 2)) * 7;
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+                });
+            });
+
+            // 5. إظهار العناصر عند التمرير (Scroll Reveal)
+            const revealOnScroll = () => {
+                document.querySelectorAll('.reveal').forEach(el => {
+                    if (el.getBoundingClientRect().top < window.innerHeight - 75) {
+                        el.classList.add('active');
+                    }
+                });
+            };
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll();
+
+            // 6. إرسال نموذج الطلب
+            document.getElementById('order-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('customer-name').value.trim();
+                const city = document.getElementById('customer-city').value.trim();
+                const summary = document.getElementById('selected-summary').value;
+
+                document.getElementById('feedback-details').textContent = `أهلاً بك يا ${name}، تم استلام طلبك (${summary}) للتوصيل إلى (${city}). سيتواصل معك فريق خدمة العملاء قريباً.`;
+                document.getElementById('order-feedback').classList.remove('hidden');
+                e.target.reset();
+                updateCartUI();
+            });
+        });
+    </script>
 </body>
 </html>
