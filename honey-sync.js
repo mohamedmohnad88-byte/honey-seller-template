@@ -9,12 +9,21 @@ var cur='ج.م',wa='',brand='';
 
 function setBrand(name){
   if(!name)return;brand=name;
-  var pats=[[/اسم العلامة التجارية\s*\(Example Brand\)/g,name],[/اسم العلامة التجارية\s*[•|]\s*Example Brand/g,name],[/Example Brand/g,name],[/اسم العلامة التجارية/g,name],[/^\s*اسم العلامة\s*$/,name],[/EXAMPLE BRAND/g,'ROYAL HONEY']];
+  var pats=[[/\u0627\u0633\u0645 \u0627\u0644\u0639\u0644\u0627\u0645\u0629 \u0627\u0644\u062a\u062c\u0627\u0631\u064a\u0629\s*\(Example Brand\)/g,name],[/\u0627\u0633\u0645 \u0627\u0644\u0639\u0644\u0627\u0645\u0629 \u0627\u0644\u062a\u062c\u0627\u0631\u064a\u0629\s*[\u2022|]\s*Example Brand/g,name],[/Example Brand/g,name],[/\u0627\u0633\u0645 \u0627\u0644\u0639\u0644\u0627\u0645\u0629 \u0627\u0644\u062a\u062c\u0627\u0631\u064a\u0629/g,name],[/^\s*\u0627\u0633\u0645 \u0627\u0644\u0639\u0644\u0627\u0645\u0629\s*$/g,name],[/EXAMPLE BRAND/g,name]];
   function fix(t){pats.forEach(function(p){t=t.replace(p[0],p[1])});return t}
-  document.title=fix(document.title);
-  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,list=[];
-  while((n=w.nextNode())){if(n.parentNode&&/^(SCRIPT|STYLE)$/.test(n.parentNode.tagName))continue;if(/Example Brand|EXAMPLE BRAND|اسم العلامة/.test(n.nodeValue))list.push(n)}
-  list.forEach(function(n){n.nodeValue=fix(n.nodeValue)});
+  function apply(){
+    document.title=fix(document.title);
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,list=[];
+    while((n=w.nextNode())){if(n.parentNode&&/^(SCRIPT|STYLE)$/.test(n.parentNode.tagName))continue;if(/Example Brand|EXAMPLE BRAND|\u0627\u0633\u0645 \u0627\u0644\u0639\u0644\u0627\u0645\u0629/.test(n.nodeValue))list.push(n)}
+    list.forEach(function(n){n.nodeValue=fix(n.nodeValue)});
+  }
+  apply();
+  if(!window.__brandFix){
+    var t=null,run=function(){clearTimeout(t);t=setTimeout(function(){if(/Example Brand|EXAMPLE BRAND|\u0627\u0633\u0645 \u0627\u0644\u0639\u0644\u0627\u0645\u0629/.test(document.body.innerHTML))apply()},120)};
+    window.__brandFix=new MutationObserver(run);
+    window.__brandFix.observe(document.body,{childList:true,subtree:true,characterData:true});
+    [400,1200,3000].forEach(function(ms){setTimeout(apply,ms)});
+  }
 }
 
 function setLogo(url){
