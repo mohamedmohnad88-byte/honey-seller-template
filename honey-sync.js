@@ -9,11 +9,11 @@ var cur='ج.م',wa='',brand='';
 
 function setBrand(name){
   if(!name)return;brand=name;
-  var pats=[[/اسم العلامة التجارية\s*\(Example Brand\)/g,name],[/اسم العلامة التجارية\s*[•|]\s*Example Brand/g,name],[/Example Brand/g,name],[/اسم العلامة التجارية/g,name]];
+  var pats=[[/اسم العلامة التجارية\s*\(Example Brand\)/g,name],[/اسم العلامة التجارية\s*[•|]\s*Example Brand/g,name],[/Example Brand/g,name],[/اسم العلامة التجارية/g,name],[/^\s*اسم العلامة\s*$/,name],[/EXAMPLE BRAND/g,'ROYAL HONEY']];
   function fix(t){pats.forEach(function(p){t=t.replace(p[0],p[1])});return t}
   document.title=fix(document.title);
   var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,list=[];
-  while((n=w.nextNode())){if(n.parentNode&&/^(SCRIPT|STYLE)$/.test(n.parentNode.tagName))continue;if(/Example Brand|اسم العلامة التجارية/.test(n.nodeValue))list.push(n)}
+  while((n=w.nextNode())){if(n.parentNode&&/^(SCRIPT|STYLE)$/.test(n.parentNode.tagName))continue;if(/Example Brand|EXAMPLE BRAND|اسم العلامة/.test(n.nodeValue))list.push(n)}
   list.forEach(function(n){n.nodeValue=fix(n.nodeValue)});
 }
 
