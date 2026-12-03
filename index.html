@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>صفحة عسل - نموذج</title>
+  <meta name="description" content="عسل طبيعي، اطلب على واتساب">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="jar" aria-hidden="true">
+      <svg viewBox="0 0 120 140" width="110" height="128">
+        <rect x="30" y="8" width="60" height="18" rx="5" fill="#8a5a00"/>
+        <path d="M24 30h72v14c10 8 14 22 14 40v30c0 14-10 24-24 24H34c-14 0-24-10-24-24V84c0-18 4-32 14-40z" fill="#f3b61f"/>
+        <rect x="28" y="62" width="64" height="44" rx="8" fill="#fff6dc"/>
+        <text x="60" y="90" font-size="20" text-anchor="middle" fill="#8a5a00">عسل</text>
+      </svg>
+    </div>
+    <h1 id="brandName"></h1>
+    <p id="tagline"></p>
+    <a class="btn" id="heroBtn" target="_blank" rel="noopener">اطلب على واتساب</a>
+  </header>
+
+  <main>
+    <section>
+      <h2>الأصناف والأسعار</h2>
+      <div class="grid" id="products"></div>
+      <p class="muted" id="delivery"></p>
+    </section>
+
+    <section class="alt">
+      <h2>ليه تثق فينا</h2>
+      <div class="grid trust" id="trust"></div>
+    </section>
+
+    <section>
+      <h2>آراء الزباين</h2>
+      <div id="reviews"></div>
+    </section>
+
+    <section class="alt">
+      <h2>أسئلة شائعة</h2>
+      <div id="faq"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p id="footerText"></p>
+  </footer>
+
+  <a class="float" id="floatBtn" target="_blank" rel="noopener" aria-label="واتساب">واتساب 💬</a>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
