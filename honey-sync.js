@@ -18,6 +18,10 @@ function setBrand(name){
     list.forEach(function(n){n.nodeValue=fix(n.nodeValue)});
   }
   apply();
+  var sub=document.querySelector('#navbar a span[class*="tracking-widest"]');
+  var subSet=function(){if(!sub)return;var m=window.matchMedia('(max-width:639px)').matches;sub.style.whiteSpace=m?'nowrap':'';sub.textContent=m?brand:(brand+' \u2022 Royal Honey')};
+  subSet();
+  if(!window.__brandSub){window.__brandSub=1;window.addEventListener('resize',subSet)}
   if(!window.__brandFix){
     var t=null,run=function(){clearTimeout(t);t=setTimeout(function(){if(/Example Brand|EXAMPLE BRAND|\u0627\u0633\u0645 \u0627\u0644\u0639\u0644\u0627\u0645\u0629/.test(document.body.innerHTML))apply()},120)};
     window.__brandFix=new MutationObserver(run);
