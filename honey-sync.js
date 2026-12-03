@@ -17,6 +17,14 @@ function setBrand(name){
   list.forEach(function(n){n.nodeValue=fix(n.nodeValue)});
 }
 
+function setLogo(url){
+  if(!url)return;
+  var mark=document.querySelector('#navbar a > div');
+  if(mark){mark.className='w-12 h-12 rounded-2xl overflow-hidden shadow-lg shadow-amber-500/30 border border-amber-200/50 group-hover:scale-105 transition-transform';mark.innerHTML='<img src="'+esc(url)+'" alt="'+esc(brand||'logo')+'" class="w-full h-full object-cover">'}
+  var l=document.querySelector('link[rel~="icon"]');if(!l){l=document.createElement('link');l.rel='icon';document.head.appendChild(l)}
+  l.type='image/webp';l.href=url;
+}
+
 function card(p,first){
   var price=Number(p.price),priceTxt=price?price.toLocaleString('en-US',{maximumFractionDigits:2})+' '+esc(cur):'السعر عند الطلب';
   var badge=p.badge?'<span class="px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/30 text-amber-200 text-xs font-bold">'+esc(p.badge)+'</span>':'<span></span>';
@@ -90,6 +98,7 @@ Promise.all([get('honey_products?select=*&order=sort_order.asc,created_at.asc'),
   patchCart();
   if(r[0]&&r[0].length)renderProducts(r[0]);
   setBrand(s.brand_name);
+  setLogo(s.logo_url);
   patchOrder();
 }).catch(function(){/* keep the static page as is */});
 })();
