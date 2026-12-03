@@ -80,7 +80,7 @@ function patchOrder(){
     fb.innerHTML='اضغط الزر لإرسال طلبك للتاجر على واتساب: <a href="'+url+'" target="_blank" rel="noopener" class="underline font-black text-emerald-300">إرسال الطلب على واتساب</a>';
     document.getElementById('order-feedback').classList.remove('hidden');
     window.open(url,'_blank');
-    cart.length=0;window.updateCartUI();f.reset();
+    f.reset();cart.length=0;window.updateCartUI();
   },true);
 }
 
